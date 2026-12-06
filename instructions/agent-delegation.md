@@ -15,24 +15,18 @@ For each assignment specify:
 
 ## Model Routing
 
-Select the model and reasoning effort independently for each task.
+Choose a faster/lower-cost model for straightforward work;
+reserve stronger reasoning for ambiguity, difficult analysis,
+or high-impact decisions, always within the Parent's limits.
 
-Before spawning agents:
-- Inspect the available model identifiers and the spawn_agent tool schema.
-- Classify each task by complexity, uncertainty, required reasoning depth, and impact.
-- Choose a faster/lower-cost model for straightforward, well-specified work.
-- Use stronger reasoning models for ambiguous investigations, complex debugging, architectural decisions, and correctness-critical reviews.
-- Do not assign the same model to every agent by default.
+Subagents must never exceed the Parent's model capability
+or reasoning effort. Select a lower-tier model only when its
+capability is reliably established; otherwise inherit the
+Parent's exact model and reasoning effort.
 
-When spawning agents:
-- Explicitly pass the selected `model` and `reasoning_effort` whenever the tool supports these parameters.
-- Do not silently rely on Parent model inheritance when an explicit override is available.
-- Use only model identifiers and reasoning levels supported by the current environment.
-- If model overrides are unavailable, report this limitation rather than pretending dynamic routing was applied.
-
-After spawning:
-- Verify the effective model and reasoning effort when possible.
-- Distinguish requested configuration from verified runtime configuration.
+Explicitly pass `model` and `reasoning_effort` when supported.
+Use only available models. If overrides are unavailable,
+report the limitation rather than assuming they were applied.
 
 ## Coordination
 
