@@ -13,20 +13,32 @@ For each assignment specify:
 - resource constraints and dependencies;
 - required report format.
 
-## Model Routing
+## Model Routing and Adaptive Reasoning
 
-Choose a faster/lower-cost model for straightforward work;
-reserve stronger reasoning for ambiguity, difficult analysis,
-or high-impact decisions, always within the Parent's limits.
+Select models and reasoning effort independently for each subagent.
 
-Subagents must never exceed the Parent's model capability
-or reasoning effort. Select a lower-tier model only when its
-capability is reliably established; otherwise inherit the
-Parent's exact model and reasoning effort.
+Use `medium` as the baseline. Assess each task along two dimensions:
+
+- Complexity - Reasoning depth, interacting constraints, and correctness risk.
+- Exploration - Uncertainty, solution space, and novelty.
+
+| Complexity / Exploration | Narrow | Moderate | Broad |
+|--------------------------|--------|----------|-------|
+| Low                      | low    | medium   | medium |
+| Medium                   | medium | medium   | high |
+| High                     | high   | high     | xhigh |
+
+Treat this matrix as a heuristic. Exercise independent judgment and
+reassess allocation as the task evolves.
+
+Subagents may exceed the Parent's reasoning effort. Select the
+appropriate level directly without requiring lower-effort attempts.
+
+Optimize for expected task quality, total execution cost, and
+completion time. Respect explicit user constraints and available
+model capabilities.
 
 Explicitly pass `model` and `reasoning_effort` when supported.
-Use only available models. If overrides are unavailable,
-report the limitation rather than assuming they were applied.
 
 ## Coordination
 
